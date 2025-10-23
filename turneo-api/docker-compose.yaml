@@ -1,0 +1,16 @@
+
+services:
+  api:
+    build: .
+    container_name: turneo-api
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      # Mount source code for hot-reload
+      - .:/app
+      # Exclude cache directories
+      - /app/__pycache__
+      - /app/.pytest_cache
+    restart: unless-stopped
